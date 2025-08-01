@@ -1,5 +1,5 @@
 import React from 'react';
-import { Shield, Smartphone, Users, Brain, Lock, Eye } from 'lucide-react';
+import { Shield, Smartphone, Users, Brain, Lock, Eye, Play, CheckCircle } from 'lucide-react';
 
 interface ProductProps {
   language: 'en' | 'de';
@@ -11,6 +11,15 @@ const Product: React.FC<ProductProps> = ({ language }) => {
       title: 'SafeConnect',
       subtitle: 'AI-Powered Protection for Everyone',
       description: 'SafeConnect is our flagship cybersecurity solution that combines advanced AI technology with user-friendly design to protect what matters most.',
+      demoTitle: 'See SafeConnect in Action',
+      demoSubtitle: 'Watch how our AI protects your family in real-time',
+      demoFeatures: [
+        'Real-time scam detection',
+        'Instant family alerts',
+        'One-tap approval system',
+        'Privacy-first design'
+      ],
+      watchDemo: 'Watch 2-Min Demo',
       howItWorks: 'How It Works',
       features: [
         {
@@ -66,6 +75,15 @@ const Product: React.FC<ProductProps> = ({ language }) => {
       title: 'SafeConnect',
       subtitle: 'KI-gestützter Schutz für alle',
       description: 'SafeConnect ist unsere Flaggschiff-Cybersicherheitslösung, die fortschrittliche KI-Technologie mit benutzerfreundlichem Design kombiniert, um das zu schützen, was am wichtigsten ist.',
+      demoTitle: 'SafeConnect in Aktion sehen',
+      demoSubtitle: 'Sehen Sie, wie unsere KI Ihre Familie in Echtzeit schützt',
+      demoFeatures: [
+        'Echtzeit-Betrugserkennung',
+        'Sofortige Familienwarnungen',
+        'Ein-Klick-Genehmigungssystem',
+        'Datenschutz-zuerst-Design'
+      ],
+      watchDemo: '2-Min Demo ansehen',
       howItWorks: 'So funktioniert es',
       features: [
         {
@@ -124,6 +142,49 @@ const Product: React.FC<ProductProps> = ({ language }) => {
   return (
     <section id="product" className="py-20 bg-gray-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Demo Section */}
+        <div className="bg-white rounded-2xl p-8 md:p-12 mb-20 shadow-xl">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div>
+              <h3 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+                {t.demoTitle}
+              </h3>
+              <p className="text-xl text-gray-600 mb-8">
+                {t.demoSubtitle}
+              </p>
+              
+              <div className="space-y-4 mb-8">
+                {t.demoFeatures.map((feature, index) => (
+                  <div key={index} className="flex items-center space-x-3">
+                    <CheckCircle className="h-5 w-5 text-green-500 flex-shrink-0" />
+                    <span className="text-gray-700">{feature}</span>
+                  </div>
+                ))}
+              </div>
+              
+              <button className="bg-blue-600 text-white px-8 py-4 rounded-lg font-semibold hover:bg-blue-700 transition-colors shadow-lg flex items-center space-x-2">
+                <Play className="h-5 w-5" />
+                <span>{t.watchDemo}</span>
+              </button>
+            </div>
+            
+            <div className="relative">
+              <div className="bg-gradient-to-br from-blue-500 to-purple-600 rounded-xl p-8 text-white">
+                <div className="text-center">
+                  <div className="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <Play className="h-8 w-8" />
+                  </div>
+                  <h4 className="text-xl font-semibold mb-2">Live Demo</h4>
+                  <p className="text-blue-100">See SafeConnect block a scam call in real-time</p>
+                </div>
+              </div>
+              <div className="absolute -top-4 -right-4 bg-green-500 text-white px-3 py-1 rounded-full text-sm font-semibold">
+                LIVE
+              </div>
+            </div>
+          </div>
+        </div>
+
         {/* Header */}
         <div className="text-center mb-16">
           <div className="flex justify-center mb-6">
