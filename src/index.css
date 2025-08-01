@@ -1,0 +1,136 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    line-height: 1.6;
+    color: #1f2937;
+  }
+}
+
+@layer components {
+  /* Palo Alto Networks exact button styles */
+  .btn-primary {
+    @apply bg-palo-blue-600 hover:bg-palo-blue-700 text-white font-semibold py-3 px-6 rounded-lg transition-all duration-200 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5;
+  }
+  
+  .btn-secondary {
+    @apply bg-white hover:bg-palo-gray-50 text-palo-blue-600 border-2 border-palo-blue-600 font-semibold py-3 px-6 rounded-lg transition-all duration-200 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5;
+  }
+  
+  .btn-ghost {
+    @apply text-palo-gray-700 hover:text-palo-blue-600 font-medium py-2 px-4 rounded-md transition-colors duration-200;
+  }
+  
+  /* Header styles matching Palo Alto Networks */
+  .header-nav {
+    @apply bg-white shadow-sm border-b border-palo-gray-200 sticky top-0 z-50;
+  }
+  
+  .nav-link {
+    @apply text-palo-gray-700 hover:text-palo-blue-600 font-medium py-4 px-3 transition-colors duration-200 relative;
+  }
+  
+  .nav-link.active {
+    @apply text-palo-blue-600;
+  }
+  
+  /* Hero section styles */
+  .hero-gradient {
+    background: linear-gradient(135deg, #0f4c81 0%, #1e40af 50%, #3b82f6 100%);
+  }
+  
+  /* Card styles */
+  .card {
+    @apply bg-white rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 border border-palo-gray-200;
+  }
+  
+  .card-hover {
+    @apply hover:transform hover:-translate-y-2 hover:shadow-2xl;
+  }
+  
+  /* Section spacing */
+  .section-padding {
+    @apply py-16 md:py-24;
+  }
+  
+  /* Container max-width */
+  .container-max {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+  
+  /* Typography */
+  .heading-1 {
+    @apply text-4xl md:text-5xl lg:text-6xl font-bold text-palo-gray-900 leading-tight;
+  }
+  
+  .heading-2 {
+    @apply text-3xl md:text-4xl font-bold text-palo-gray-900 leading-tight;
+  }
+  
+  .heading-3 {
+    @apply text-2xl md:text-3xl font-semibold text-palo-gray-900 leading-tight;
+  }
+  
+  .body-large {
+    @apply text-lg md:text-xl text-palo-gray-600 leading-relaxed;
+  }
+  
+  .body-medium {
+    @apply text-base md:text-lg text-palo-gray-600 leading-relaxed;
+  }
+  
+  /* Interactive elements */
+  .interactive-hover {
+    @apply transition-all duration-200 hover:transform hover:scale-105;
+  }
+  
+  /* Dropdown styles */
+  .dropdown-menu {
+    @apply absolute top-full left-0 bg-white shadow-xl rounded-lg border border-palo-gray-200 py-2 min-w-48 z-50;
+  }
+  
+  /* Mega menu styles */
+  .mega-menu {
+    @apply absolute top-full left-0 right-0 bg-white shadow-xl border-t border-palo-gray-200 py-8 z-50;
+  }
+  
+  /* Footer styles */
+  .footer-link {
+    @apply text-palo-gray-600 hover:text-palo-blue-600 transition-colors duration-200;
+  }
+  
+  /* Animation utilities */
+  .animate-fade-in {
+    animation: fadeIn 0.6s ease-out;
+  }
+  
+  .animate-slide-up {
+    animation: slideUp 0.6s ease-out;
+  }
+  
+  .animate-slide-down {
+    animation: slideDown 0.3s ease-out;
+  }
+}
+
+@layer utilities {
+  /* Custom utilities for exact Palo Alto Networks styling */
+  .text-gradient {
+    background: linear-gradient(135deg, #0f4c81 0%, #1e40af 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  .bg-pattern {
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+}
